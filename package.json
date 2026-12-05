@@ -1,0 +1,14 @@
+{
+  "name": "balco-emporda",
+  "private": true,
+  "type": "module",
+  "description": "Pàgina de presentació de l'Associació Excursionista Balcó de l'Empordà (balcoemporda.cat)",
+  "scripts": {
+    "build": "node src/build.mjs && npx @tailwindcss/cli -i src/input.css -o dist/css/site.css --minify",
+    "serve": "node src/serve.mjs",
+    "dev": "npm run build && npm run serve"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5"
+  }
+}
