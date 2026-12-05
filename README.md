@@ -1,15 +1,45 @@
-# Associació Excursionista Balcó de l'Empordà — pàgina de presentació
+# Associació Excursionista Balcó de l'Empordà — pàgina de l'associació
 
-Pàgina d'una sola plana de l'associació, pensada per a `balcoemporda.cat`. La web de la cursa és un altre repositori (`raceWeb`), que anirà a `trail.balcoemporda.cat`.
+Pàgina de presentació de l'associació i llista d'excursions, pensada per a `balcoemporda.cat`. Es publica des del repositori `enmoreta/assWeb` (ara a https://enmoreta.github.io/assWeb/). La web de la cursa és un altre repositori (`raceWeb`), que anirà a `trail.balcoemporda.cat`.
 
-Mateixes eines i colors que la web de la cursa: HTML, Tailwind 4 i GitHub Pages.
+Mateixes eines i colors que la web de la cursa: un petit generador en Node, Tailwind 4 i GitHub Pages.
 
 | Fitxer | Contingut |
 | --- | --- |
-| `src/index.html` | Tota la pàgina: qui som, activitats, contacte |
+| `data/excursions.json` | Les excursions: una entrada per excursió |
+| `esquemes/excursions.schema.json` | Esquema de `excursions.json`: l'editor suggereix els camps i marca els errors |
+| `src/plantilles.mjs` | L'HTML: capçalera i peu, pàgina d'inici (qui som, activitats, contacte) i pàgina d'excursions |
+| `src/build.mjs` | Llegeix les excursions, les comprova i genera `dist/index.html` i `dist/excursions.html` |
 | `src/input.css` | Tailwind amb els colors `terra` i `verdera` |
-| `src/build.mjs` | Copia `public/` i la pàgina a `dist/` |
 | `public/img/` | Logo de l'associació i de la cursa |
+
+## Excursions
+
+Per anunciar una excursió, afegeix-la a `data/excursions.json` (l'ordre no importa) i publica. Exemple, a partir del missatge que s'envia als socis:
+
+```json
+{
+  "dia": "2026-03-21",
+  "titol": "Valleta",
+  "dificultat": "Fàcil",
+  "distanciaKm": 8,
+  "desnivell": 180,
+  "durada": "2 h 30 min, incloent aturades",
+  "ruta": "https://ca.wikiloc.com/rutes-senderisme/circular-des-del-veinat-de-la-valleta-50226233",
+  "trobades": [
+    { "hora": "08:30", "lloc": "Centre Cívic de Palau-saverdera" },
+    { "hora": "09:00", "lloc": "Punt de sortida, a la Valleta", "mapa": "https://maps.app.goo.gl/abRGNTNxt8SQAbzZ7" }
+  ],
+  "descripcio": "Paràgraf opcional. Si n'hi ha més d'un, posa'ls en una llista: [\"Primer.\", \"Segon.\"]"
+}
+```
+
+Obligatoris: `dia` (AAAA-MM-DD) i `titol`. La resta és opcional; si hi ha trobades, cadascuna porta `hora` (HH:MM) i `lloc`. Per a les excursions antigues n'hi ha prou amb `{ "dia": "2023-10-22", "titol": "Puig de l'Àliga" }`. Entre excursió i excursió hi va una coma.
+
+- **Pàgina Excursions** (`excursions.html`): a dalt les properes, de la més pròxima a la més llunyana; a sota, les ja fetes, de la més recent a la més antiga.
+- **Pàgina d'inici**: a la targeta «Sortides i excursions», la data i el títol de la propera, i l'enllaç a totes.
+- Quan passa la data d'una excursió, el navegador la mou sol a «fetes» (i a l'inici mostra la següent), encara que no s'hagi tornat a publicar. Les excursions no cal esborrar-les mai: queden com a historial.
+- Si una data o una hora està mal escrita, el generador s'atura i diu quina excursió cal arreglar; la web publicada no canvia.
 
 ## Treballar-hi
 
@@ -23,11 +53,11 @@ cd C:\Codi\BalcoEmporda; npm run dev
 
 La pàgina es pot provar a http://localhost:5181 (la de la cursa fa servir el 5180, i es poden tenir les dues engegades). Per aturar el servidor, `Ctrl+C`.
 
-Per publicar, el mateix que a la cursa: `status`, `add .`, `commit`, `pull --rebase` i `push`. Cada push a `main` la publica amb `.github/workflows/pages.yml`.
+Per publicar, el mateix que a la cursa: `pull` abans de començar; després `status`, `add .`, `commit`, `pull --rebase` i `push`. Cada push a `main` la publica amb `.github/workflows/pages.yml`.
 
 ## Domini
 
-El repositori ha de ser un repositori normal (per exemple `enmoreta/balcoemporda`), **no** `enmoreta.github.io`: si el domini es posés al repositori `enmoreta.github.io`, totes les altres webs del compte (la de la cursa i la de verbs) passarien a penjar de `balcoemporda.cat/...`.
+El repositori ha de ser un repositori normal (com `assWeb`), **no** `enmoreta.github.io`: si el domini es posés al repositori `enmoreta.github.io`, totes les altres webs del compte (la de la cursa i la de verbs) passarien a penjar de `balcoemporda.cat/...`.
 
 Un sol domini, `balcoemporda.cat`, serveix per a les dues webs. Registres DNS (al registrador):
 
@@ -42,15 +72,16 @@ Un sol domini, `balcoemporda.cat`, serveix per a les dues webs. Registres DNS (a
 
 Després:
 
-1. En aquest repositori, a **Settings › Pages**: Source **GitHub Actions** i Custom domain `balcoemporda.cat`.
+1. En aquest repositori, a **Settings › Pages**: Custom domain `balcoemporda.cat`.
 2. Al repositori `raceWeb`, a **Settings › Pages › Custom domain**: `trail.balcoemporda.cat`.
 3. Quan totes dues comprovacions surtin en verd, marca **Enforce HTTPS** a totes dues.
 4. A la configuració del compte de GitHub, **Settings › Pages › Verified domains**: verifica `balcoemporda.cat` (cobreix també els subdominis).
-5. A `src/index.html`, canvia l'enllaç de la cursa (`https://enmoreta.github.io/raceWeb/`) per `https://trail.balcoemporda.cat/`. Fins aleshores, l'enllaç antic també funciona: GitHub el redirigeix al domini nou.
+5. A `src/plantilles.mjs`, canvia l'enllaç de la cursa (`https://enmoreta.github.io/raceWeb/`) per `https://trail.balcoemporda.cat/`. Fins aleshores, l'enllaç antic també funciona: GitHub el redirigeix al domini nou.
 
 ## Pendent de revisar amb la junta
 
 - **Textos:** surten dels estatuts i del projecte `G:\AEBalcoEmporda\web\AEBEWebApp`, que no es va publicar. Cal revisar-los.
-- **Activitats:** Trail, Baixada nocturna i sortides. Falta saber si n'hi ha d'altres per destacar (pujada a Sant Pere de Rodes, pedra seca, quina...).
+- **Activitats:** Trail, Baixada nocturna i excursions. Falta saber si n'hi ha d'altres per destacar (pedra seca, quina...).
+- **Excursions fetes:** la Valleta, el Matagalls i Sant Pere de Rodes 2021 tenen fitxa completa (dels correus a `G:\AEBalcoEmporda`). La resta, de 2022 ençà, només data i lloc, tretes del resum `G:\AEBalcoEmporda\Fitó\2026\PresentacioAEBE2027.docx`; no hi ha les anul·lades ni les jornades de treball, neteja o xerrades. Al resum el Matagalls és el 28/09/2024 i al correu el 22/09/2024: cal confirmar-ho.
 - **Fes-te'n soci:** ara només porta al contacte. Si hi ha quota o un formulari d'alta, es pot afegir.
 - **Fotos:** no n'hi ha cap. Una foto de capçalera (Verdera, la cursa o la baixada) la faria molt més viva.

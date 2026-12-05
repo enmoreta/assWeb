@@ -1,17 +1,42 @@
-// Genera dist/: copia public/ i la pàgina src/index.html. El CSS el compila després Tailwind (vegeu package.json).
+// Genera dist/: copia public/, llegeix data/excursions.json i escriu index.html i excursions.html.
+// El CSS el compila després Tailwind (vegeu package.json).
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { inici, excursionsPagina } from "./plantilles.mjs";
 
 const arrel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(arrel, "dist");
+
+const { excursions } = JSON.parse(await readFile(path.join(arrel, "data", "excursions.json"), "utf8"));
+
+// Errors que farien la pàgina incoherent: millor aturar la generació que publicar-la
+const errors = [];
+for (const [i, e] of excursions.entries()) {
+  const on = `excursions.json › ${e.titol ?? `excursió ${i + 1}`}`;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.dia ?? "") || Number.isNaN(new Date(`${e.dia}T12:00:00`).getTime())) errors.push(`${on}: data «${e.dia}» incorrecta (ha de ser AAAA-MM-DD)`);
+  if (!e.titol) errors.push(`${on}: falta el títol`);
+  for (const t of e.trobades ?? []) if (!/^\d{2}:\d{2}$/.test(t.hora ?? "") || !t.lloc) errors.push(`${on}: cada trobada necessita hora (HH:MM) i lloc`);
+}
+if (errors.length) {
+  console.error("No s'ha generat la web. Errors a les dades:\n- " + errors.join("\n- "));
+  process.exit(1);
+}
+
+// Avui, a l'hora de Catalunya. Les excursions d'avui encara compten com a properes.
+const avui = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
+const properes = excursions.filter((e) => e.dia >= avui).sort((a, b) => a.dia.localeCompare(b.dia));
+const fetes = excursions.filter((e) => e.dia < avui).sort((a, b) => b.dia.localeCompare(a.dia));
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 await cp(path.join(arrel, "public"), dist, { recursive: true });
 
-// L'any del peu de pàgina s'actualitza sol
-const html = (await readFile(path.join(arrel, "src", "index.html"), "utf8")).replaceAll("{{any}}", String(new Date().getFullYear()));
+const pagines = {
+  "index.html": inici({ propera: properes[0] ?? null, properes }),
+  "excursions.html": excursionsPagina({ properes, fetes }),
+};
 // Els enllaços a altres webs s'obren en una pestanya nova
-await writeFile(path.join(dist, "index.html"), html.replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"'), "utf8");
-console.log("Generada dist/index.html");
+const pestanyaNova = (html) => html.replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"');
+for (const [nom, html] of Object.entries(pagines)) await writeFile(path.join(dist, nom), pestanyaNova(html), "utf8");
+console.log(`Generades ${Object.keys(pagines).length} pàgines a dist/ (${properes.length} excursions properes, ${fetes.length} fetes)`);

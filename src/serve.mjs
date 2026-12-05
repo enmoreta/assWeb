@@ -14,7 +14,8 @@ createServer(async (req, res) => {
   const fitxer = path.join(dist, path.normalize(ruta));
   if (!fitxer.startsWith(dist)) return res.writeHead(403).end();
   try {
-    res.writeHead(200, { "content-type": tipus[path.extname(fitxer)] ?? "application/octet-stream" }).end(await readFile(fitxer));
+    const cos = await readFile(fitxer);
+    res.writeHead(200, { "content-type": tipus[path.extname(fitxer)] ?? "application/octet-stream" }).end(cos);
   } catch {
     res.writeHead(404, { "content-type": "text/plain; charset=utf-8" }).end("No trobat");
   }
