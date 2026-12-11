@@ -10,7 +10,7 @@ Mateixes eines i colors que la web de la cursa: un petit generador en Node, Tail
 | `esquemes/excursions.schema.json` | Esquema de `excursions.json`: l'editor suggereix els camps i marca els errors |
 | `src/plantilles.mjs` | L'HTML: capçalera i peu, pàgina d'inici (qui som, activitats, contacte) i pàgina d'excursions |
 | `src/build.mjs` | Llegeix les excursions, les comprova i genera `dist/index.html` i `dist/excursions.html` |
-| `src/input.css` | Tailwind amb els colors `terra` i `verdera` |
+| `src/input.css` | Tailwind amb els colors del logo: `cel` (blau), `taronja` i `roca` (negre i grisos) |
 | `public/img/` | Logo de l'associació i de la cursa |
 
 ## Excursions
