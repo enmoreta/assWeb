@@ -1,6 +1,9 @@
 {
   "$schema": "../esquemes/excursions.schema.json",
   "excursions": [
+    { "dia": "2027-04-11", "titol": "La Salut de Tarrades" },
+    { "dia": "2027-03-07", "titol": "Torre Madeloc" },
+    { "dia": "2027-01-17", "titol": "St. Quirze de Colera" },
     { "dia": "2026-05-03", "titol": "Sant Pere de Rodes" },
     { "dia": "2026-03-21", "titol": "Valleta" },
     { "dia": "2025-12-07", "titol": "Font d'en Rosari" },
