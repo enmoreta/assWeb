@@ -59,7 +59,11 @@ Per publicar, el mateix que a la cursa: `pull` abans de començar; després `sta
 
 El repositori ha de ser un repositori normal (com `assWeb`), **no** `enmoreta.github.io`: si el domini es posés al repositori `enmoreta.github.io`, totes les altres webs del compte (la de la cursa i la de verbs) passarien a penjar de `balcoemporda.cat/...`.
 
-Un sol domini, `balcoemporda.cat`, serveix per a les tres webs. Està registrat a Dinahosting amb l'oferta de domini.cat per a entitats, i s'ha de renovar cada any. Registres DNS (a Dinahosting):
+Un sol domini, `balcoemporda.cat`, serveix per a les tres webs. Està registrat a Dinahosting amb l'oferta de domini.cat per a entitats, i s'ha de renovar cada any.
+
+**Renovació:** la renovació automàtica està desactivada, com demana domini.cat, perquè cada any cal un codi promocional nou. Abans que caduqui, s'ha d'escriure a entitats@domini.cat amb el nom del domini per demanar el codi, i renovar-lo a mà a Dinahosting amb aquest codi. Si caduca, deixen de funcionar les tres webs.
+
+Registres DNS (a Dinahosting):
 
 | Nom | Tipus | Valor | Per a |
 | --- | --- | --- | --- |
