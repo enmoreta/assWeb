@@ -1,6 +1,6 @@
 # Associació Excursionista Balcó de l'Empordà — pàgina de l'associació
 
-Pàgina de presentació de l'associació i llista d'excursions, pensada per a `balcoemporda.cat`. Es publica des del repositori `enmoreta/assWeb` (ara a https://enmoreta.github.io/assWeb/). La web de la cursa és un altre repositori (`raceWeb`), que anirà a `trail.balcoemporda.cat`.
+Pàgina de presentació de l'associació i llista d'excursions, publicada a https://balcoemporda.cat/ des del repositori `enmoreta/assWeb`. La web de la cursa és un altre repositori (`raceWeb`), que és a https://trail.balcoemporda.cat/.
 
 Mateixes eines i colors que la web de la cursa: un petit generador en Node, Tailwind 4 i GitHub Pages.
 
@@ -59,7 +59,7 @@ Per publicar, el mateix que a la cursa: `pull` abans de començar; després `sta
 
 El repositori ha de ser un repositori normal (com `assWeb`), **no** `enmoreta.github.io`: si el domini es posés al repositori `enmoreta.github.io`, totes les altres webs del compte (la de la cursa i la de verbs) passarien a penjar de `balcoemporda.cat/...`.
 
-Un sol domini, `balcoemporda.cat`, serveix per a les dues webs. Registres DNS (al registrador):
+Un sol domini, `balcoemporda.cat`, serveix per a les tres webs. Està registrat a Dinahosting amb l'oferta de domini.cat per a entitats, i s'ha de renovar cada any. Registres DNS (a Dinahosting):
 
 | Nom | Tipus | Valor | Per a |
 | --- | --- | --- | --- |
@@ -69,14 +69,10 @@ Un sol domini, `balcoemporda.cat`, serveix per a les dues webs. Registres DNS (a
 | `@` (arrel) | A | `185.199.111.153` | aquesta pàgina |
 | `www` | CNAME | `enmoreta.github.io` | aquesta pàgina (redirigeix a l'arrel) |
 | `trail` | CNAME | `enmoreta.github.io` | la web de la cursa |
+| `kids` | CNAME | `enmoreta.github.io` | la web de la Kids |
+| `_github-pages-challenge-enmoreta` | TXT | el codi que dona GitHub | verificació del domini (no s'ha d'esborrar) |
 
-Després:
-
-1. En aquest repositori, a **Settings › Pages**: Custom domain `balcoemporda.cat`.
-2. Al repositori `raceWeb`, a **Settings › Pages › Custom domain**: `trail.balcoemporda.cat`.
-3. Quan totes dues comprovacions surtin en verd, marca **Enforce HTTPS** a totes dues.
-4. A la configuració del compte de GitHub, **Settings › Pages › Verified domains**: verifica `balcoemporda.cat` (cobreix també els subdominis).
-5. A `src/plantilles.mjs`, canvia l'enllaç de la cursa (`https://enmoreta.github.io/raceWeb/`) per `https://trail.balcoemporda.cat/`. Fins aleshores, l'enllaç antic també funciona: GitHub el redirigeix al domini nou.
+A GitHub, cada repositori té el seu domini a **Settings › Pages › Custom domain** (`assWeb`: `balcoemporda.cat`; `raceWeb`: `trail.balcoemporda.cat`; `kidsWeb`: `kids.balcoemporda.cat`), amb **Enforce HTTPS** marcat. El domini està verificat al compte, a **Settings › Pages › Verified domains**. Les adreces antigues de `enmoreta.github.io` es redirigeixen soles al domini.
 
 ## Pendent de revisar amb la junta
 

@@ -29,7 +29,7 @@ export function pagina({ titol, descripcio, cos, inici = false }) {
 <meta property="og:description" content="${esc(descripcio)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ca_ES">
-<meta property="og:image" content="img/logo-aebe.png">
+<meta property="og:image" content="https://balcoemporda.cat/img/logo-aebe.png">
 <meta name="theme-color" content="#006ba3">
 <link rel="icon" href="img/logo-aebe.png" type="image/png">
 <link rel="stylesheet" href="css/site.css">
@@ -112,8 +112,7 @@ export function inici({ propera, properes }) {
   <h2 class="font-display text-3xl font-bold text-roca-900">Activitats</h2>
   <div class="mt-8 grid gap-6 md:grid-cols-3">
 
-    <!-- Quan la cursa tingui domini propi, canvieu l'enllaç per https://trail.balcoemporda.cat/ -->
-    <a href="https://enmoreta.github.io/raceWeb/" class="group flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-2 ring-taronja-200 transition hover:-translate-y-0.5 hover:shadow-md">
+    <a href="https://trail.balcoemporda.cat/" class="group flex flex-col rounded-2xl bg-white p-6 shadow-sm ring-2 ring-taronja-200 transition hover:-translate-y-0.5 hover:shadow-md">
       <img src="img/logo-cursa.svg" alt="" class="size-20">
       <p class="mt-4 text-xs font-semibold uppercase tracking-wide text-taronja-700">Febrer</p>
       <h3 class="mt-1 font-display text-xl font-bold text-roca-900">Trail Balcó de l'Empordà</h3>
