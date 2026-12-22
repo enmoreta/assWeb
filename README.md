@@ -55,6 +55,14 @@ La pàgina es pot provar a http://localhost:5181 (la de la cursa fa servir el 51
 
 Per publicar, el mateix que a la cursa: `pull` abans de començar; després `status`, `add .`, `commit`, `pull --rebase` i `push`. Cada push a `main` la publica amb `.github/workflows/pages.yml`.
 
+## Imatge per compartir
+
+La imatge que surt en compartir la web (WhatsApp, Facebook…) és `public/img/compartir.png` (1200×630). Per canviar-la, edita `eines/compartir.html` i torna-la a generar:
+
+```powershell
+& "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless --hide-scrollbars --user-data-dir="$env:TEMP\edge-og" --window-size=1200,630 --force-device-scale-factor=1 --screenshot="C:\Codi\BalcoEmporda\public\img\compartir.png" "file:///C:/Codi/BalcoEmporda/eines/compartir.html"
+```
+
 ## Domini
 
 El repositori ha de ser un repositori normal (com `assWeb`), **no** `enmoreta.github.io`: si el domini es posés al repositori `enmoreta.github.io`, totes les altres webs del compte (la de la cursa i la de verbs) passarien a penjar de `balcoemporda.cat/...`.

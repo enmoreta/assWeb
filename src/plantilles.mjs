@@ -29,7 +29,10 @@ export function pagina({ titol, descripcio, cos, inici = false }) {
 <meta property="og:description" content="${esc(descripcio)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ca_ES">
-<meta property="og:image" content="https://balcoemporda.cat/img/logo-aebe.png">
+<meta property="og:image" content="https://balcoemporda.cat/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#006ba3">
 <link rel="icon" href="img/logo-aebe.png" type="image/png">
 <link rel="stylesheet" href="css/site.css">
