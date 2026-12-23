@@ -1,5 +1,10 @@
 // L'HTML de les pàgines: capçalera i peu comuns (pagina), la pàgina d'inici i la d'excursions.
 
+// Comptador de visites (balcoemporda.goatcounter.com), compartit per les tres webs: per això el camí inclou el domini.
+// No fa servir galetes i no compta les visites a localhost.
+const comptador = `<script>window.goatcounter = { path: () => location.host + location.pathname.replace(/index\\.html$/, "") };</script>
+<script data-goatcounter="https://balcoemporda.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`;
+
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 // "2024-09-22" → "diumenge, 22 de setembre de 2024" (a migdia, perquè el fus horari no canviï el dia)
@@ -39,6 +44,7 @@ export function pagina({ titol, descripcio, cos, inici = false }) {
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SportsOrganization","name":"Associació Excursionista Balcó de l'Empordà","sport":"Excursionisme","email":"aebalcoemporda@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Palau-saverdera","addressRegion":"Girona","addressCountry":"ES"},"sameAs":["https://www.instagram.com/balcodelemporda_associacio/","https://www.facebook.com/Assoc.ExcursionistaBalcoEmporda/"]}
 </script>
+${comptador}
 </head>
 <body class="flex min-h-screen flex-col bg-pedra text-roca-950 antialiased">
 <a href="#contingut" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2">Salta al contingut</a>
@@ -69,7 +75,7 @@ ${cos}
       <p class="font-display text-lg font-bold text-white">Associació Excursionista Balcó de l'Empordà</p>
       <p class="mt-1 text-roca-300">Palau-saverdera · Inscrita al Registre d'associacions de la Generalitat de Catalunya amb el núm. 67143</p>
     </div>
-    <p class="text-sm text-roca-400 sm:ml-auto">© ${new Date().getFullYear()}</p>
+    <p class="text-sm text-roca-400 sm:ml-auto sm:text-right">© ${new Date().getFullYear()}<span class="mt-1 block text-xs">Comptem les visites de manera anònima, sense galetes.</span></p>
   </div>
 </footer>
 </body>
