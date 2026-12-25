@@ -3,7 +3,7 @@
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { inici, excursionsPagina } from "./plantilles.mjs";
+import { inici, excursionsPagina, noTrobada } from "./plantilles.mjs";
 
 const arrel = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(arrel, "dist");
@@ -39,6 +39,10 @@ const pagines = {
 // Els enllaços a altres webs s'obren en una pestanya nova
 const pestanyaNova = (html) => html.replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"');
 for (const [nom, html] of Object.entries(pagines)) await writeFile(path.join(dist, nom), pestanyaNova(html), "utf8");
+
+// GitHub Pages ensenya 404.html a qualsevol adreça que no existeix, també dins de carpetes (/una/altra): cal que els enllaços i les imatges surtin de l'arrel
+const desDeLArrel = (html) => html.replace(/ (href|src)="(?!https?:|mailto:|#|\/)/g, ' $1="/');
+await writeFile(path.join(dist, "404.html"), pestanyaNova(desDeLArrel(noTrobada())), "utf8");
 
 // Per als cercadors: sitemap.xml amb les pàgines públiques i robots.txt, que diu on és
 const web = "https://balcoemporda.cat/";

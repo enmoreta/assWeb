@@ -20,7 +20,7 @@ const diaMes = (iso) => {
 };
 const paragrafs = (d) => (Array.isArray(d) ? d : [d]);
 
-export function pagina({ titol, descripcio, cos, inici = false }) {
+export function pagina({ titol, descripcio, cos, inici = false, actual = "excursions" }) {
   // A la pàgina d'inici, els enllaços del menú són àncores; a les altres, porten a l'inici
   const a = inici ? "" : "index.html";
   return `<!DOCTYPE html>
@@ -58,7 +58,7 @@ ${comptador}
     <nav class="ml-auto flex items-center gap-1 text-sm font-medium" aria-label="Principal">
       <a href="${a}#qui-som" class="hidden rounded-md px-3 py-2 text-roca-800 hover:bg-cel-50 md:block">Qui som</a>
       <a href="${a}#activitats" class="hidden rounded-md px-3 py-2 text-roca-800 hover:bg-cel-50 sm:block">Activitats</a>
-      <a href="excursions.html" class="rounded-md px-3 py-2 ${inici ? "text-roca-800 hover:bg-cel-50" : "bg-cel-100 text-roca-900"}">Excursions</a>
+      <a href="excursions.html" class="rounded-md px-3 py-2 ${inici || actual !== "excursions" ? "text-roca-800 hover:bg-cel-50" : "bg-cel-100 text-roca-900"}">Excursions</a>
       <a href="${a}#contacte" class="rounded-md px-3 py-2 text-roca-800 hover:bg-cel-50">Contacte</a>
     </nav>
   </div>
@@ -290,4 +290,24 @@ export function excursionsPagina({ properes, fetes }) {
     descripcio: "Properes excursions i sortides de l'Associació Excursionista Balcó de l'Empordà, de Palau-saverdera.",
     cos,
   });
+}
+
+// ---- Pàgina per a les adreces que no existeixen ----
+export function noTrobada() {
+  const boto = (href, text, principal = false) =>
+    `<a href="${href}" class="rounded-full px-5 py-2.5 font-semibold ${principal ? "bg-roca-900 text-white hover:bg-roca-800" : "border border-roca-300 bg-white text-roca-900 hover:bg-cel-50"}">${text}</a>`;
+  const cos = `
+<section class="mx-auto max-w-2xl px-4 pt-20 text-center sm:pt-28">
+  <img src="img/logo-aebe.png" alt="" class="mx-auto size-32">
+  <p class="mt-8 font-semibold text-roca-600">Error 404</p>
+  <h1 class="mt-2 font-display text-4xl font-extrabold text-roca-900 sm:text-5xl">Aquest camí no porta enlloc</h1>
+  <p class="mt-4 text-lg text-roca-800">La pàgina que busques no existeix o ha canviat de lloc. Si vens d'un enllaç antic, és possible que fos de la web d'abans.</p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    ${boto("index.html", "Torna a l'inici", true)}
+    ${boto("excursions.html", "Excursions")}
+    ${boto("https://trail.balcoemporda.cat/", "Trail")}
+    ${boto("https://kids.balcoemporda.cat/", "Kids")}
+  </div>
+</section>`;
+  return pagina({ titol: "Pàgina no trobada · Balcó de l'Empordà", descripcio: "Aquesta pàgina no existeix.", cos, actual: "" });
 }
