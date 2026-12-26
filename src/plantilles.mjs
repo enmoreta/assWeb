@@ -117,6 +117,17 @@ export function inici({ propera, properes }) {
   </div>
 </section>
 
+<!-- Anunci de la cursa: s'amaga sol l'endemà. Per a una altra edició, canvia les imatges, el text alternatiu i la data -->
+<section id="anunci-trail" class="mx-auto mt-12 max-w-6xl px-4">
+  <a href="https://trail.balcoemporda.cat/" class="block overflow-hidden rounded-2xl shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <picture>
+      <source media="(max-width: 639px)" srcset="img/banner-trail-2027-mobil.webp" width="950" height="534">
+      <img src="img/banner-trail-2027.webp" width="1600" height="534" class="h-auto w-full" alt="Trail Balcó de l'Empordà, a Palau-saverdera el 21 de febrer del 2027: Trail, Exprés, Marxa i Mini. Ves a la web de la cursa">
+    </picture>
+  </a>
+</section>
+<script>if (new Date() > new Date("2027-02-21T23:59:59")) document.getElementById("anunci-trail").hidden = true;</script>
+
 <section id="activitats" class="mx-auto mt-20 max-w-6xl scroll-mt-24 px-4">
   <h2 class="font-display text-3xl font-bold text-roca-900">Activitats</h2>
   <div class="mt-8 grid gap-6 md:grid-cols-3">
